@@ -4,9 +4,9 @@
 //! archivarse como Level-II y alimentar a ORPG).
 //!
 //! El DSP es el **cliente** de este enlace y el RCP escucha, por la regla de
-//! despliegue "el productor conecta" que gobierna los dos enlaces de la
-//! cadena (el DRx conecta al DSP en `lamula_ingest`, el DSP conecta al RCP
-//! aquí). "The RCP is the sole client" (`docs/dsp-plan.md:262`) sigue siendo
+//! despliegue "el productor conecta" (el DSP conecta al RCP aquí; el
+//! enlace `DRx↔DSP` de `lamula_ingest` la invierte por D-16: el DRx
+//! escucha y el DSP también conecta). "The RCP is the sole client" (`docs/dsp-plan.md:262`) sigue siendo
 //! cierto en lo que dice: el rol arquitectónico — quién manda control/config
 //! y consume el flujo — no quién abre el socket. Ver el doc-comment de
 //! [`tcp`].

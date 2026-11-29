@@ -2,7 +2,7 @@
 //! `lamula_ingest` y `lamula_rcp_link` sólo se habían probado unidos en un
 //! test (`crates/rcp-link/tests/vertical_slice.rs`), nunca en un proceso que
 //! efectivamente corra — es el hueco que quedaba tras cerrar el hito M1.
-//! Este binario los conecta: escucha al DRx (AAL) y al RCP (control +
+//! Este binario los conecta: conecta al DRx (AAL) y al RCP (control +
 //! datos), corre `lamula_rcp_link::Session` sobre los mensajes down, y
 //! cuando la sesión está en `running` ensambla cada radial y lo emite como
 //! `MomentRay`. El mandato `request_spectrum` responde con un `SpectrumFrame`

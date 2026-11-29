@@ -1,10 +1,9 @@
 //! Adapter TCP real del enlace `DSP↔RCP`. **El DSP conecta (cliente) y el
 //! RCP escucha (servidor)**, por la regla de despliegue "el productor
-//! conecta" que gobierna los dos enlaces de la cadena: el DRx conecta al
-//! DSP (`lamula_ingest::tcp`, donde el DSP sí escucha) y el DSP conecta al
-//! RCP. En los dos casos el consumidor está siempre levantado y el
-//! productor es quien rearranca, así que la reconexión vive en un solo lado
-//! de cada enlace.
+//! conecta". El otro enlace de la cadena, `DRx↔DSP`, la invierte por D-16
+//! del proyecto DRx: el DRx escucha y el DSP conecta
+//! (`lamula_ingest::tcp`). En los dos enlaces el DSP es el cliente y la
+//! reconexión vive en el DSP.
 //!
 //! Eso NO contradice "the RCP is the sole client" (`docs/dsp-plan.md:262`):
 //! esa frase describe el rol arquitectónico — el RCP es quien manda

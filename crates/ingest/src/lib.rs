@@ -10,9 +10,9 @@
 //! - [`simulator`] — en memoria, sin red: reenvía bytes ya generados por
 //!   `lamula_simulator::pack_rays`. Sirve para validar la AAL y el pipeline
 //!   sin hardware.
-//! - [`tcp`] — adapter real: el DSP escucha (servidor), el DRx conecta como
-//!   cliente. **Supuesto sin confirmar contra el proyecto LAMULA DRx** — el
-//!   contrato `DRx↔DSP` sólo define bytes, no semántica de socket.
+//! - [`tcp`] — adapter real: el DRx escucha (servidor), el DSP conecta como
+//!   cliente (D-16 del proyecto DRx). El contrato `DRx↔DSP` sólo define
+//!   bytes, no semántica de socket; la regla vive en el despliegue.
 //! - [`udp`] — adapter real: un datagrama es una trama completa, sin
 //!   garantía de entrega ni de orden (huecos de `seq` los detecta
 //!   [`RadialAssembler`], no este módulo), sin filtro de origen (v0.1).
